@@ -18,20 +18,34 @@ st.write(
 
 st.success("Streamlit application initialized successfully!")
 
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 @st.cache_resource
 def load_models():
     classification_model = joblib.load(
-        "/content/drive/MyDrive/pha_smote_tuned_model.pkl"
+        os.path.join(BASE_DIR, "pha_smote_tuned_model.pkl")
     )
-    regression_model = joblib.load(
-        "/content/drive/MyDrive/diameter_random_forest_model.pkl"
+
+    regression_path = os.path.join(
+        BASE_DIR, "diameter_random_forest_model.pkl.xz"
     )
+
+    with lzma.open(regression_path, "rb") as f:
+        regression_model = joblib.load(f)
+
     return classification_model, regression_model
+
 
 classification_model, regression_model = load_models()
 
-classification_defaults = joblib.load("/content/drive/MyDrive/classification_defaults.pkl")
-regression_defaults = joblib.load("/content/drive/MyDrive/regression_defaults.pkl")
+classification_defaults = joblib.load(
+    os.path.join(BASE_DIR, "classification_defaults.pkl")
+)
+
+regression_defaults = joblib.load(
+    os.path.join(BASE_DIR, "regression_defaults.pkl")
+)
 
 st.success("Both Machine Learning models loaded successfully!")
 
